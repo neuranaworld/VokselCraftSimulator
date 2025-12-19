@@ -1,0 +1,50 @@
+/* Admin console overlay */
+#consoleOverlay{ position:fixed; inset:0; background: rgba(0,0,0,.70); display:none; place-items:center; pointer-events:auto; }
+#console{
+  width: min(900px, calc(100vw - 24px));
+  height: min(520px, calc(100vh - 24px));
+  background: rgba(0,0,0,.62);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 26px 80px rgba(0,0,0,.65);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  color:#fff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  display:grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+}
+#consoleTop{ display:flex; align-items:center; justify-content:space-between; }
+#consoleLog{
+  background: rgba(0,0,0,.28);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+  padding: 10px;
+  overflow:auto;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.logLine{ opacity:.92; margin: 0 0 6px 0; }
+.logSys{ opacity:.70; }
+#consoleBottom{ display:flex; gap: 8px; }
+#consoleInput{
+  flex:1;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.30);
+  color:#fff;
+  padding: 10px 12px;
+  outline:none;
+  font-size: 13px;
+}
+.btnMini{
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.10);
+  color:#fff;
+  padding: 10px 12px;
+  font-weight:700;
+}
+.btnMini:active{ background: rgba(255,255,255,.18); transform: translateY(1px); }

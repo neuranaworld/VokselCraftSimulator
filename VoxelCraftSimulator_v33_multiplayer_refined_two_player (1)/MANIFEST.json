@@ -1,0 +1,280 @@
+{
+  "build": {
+    "name": "VoxelCraftSimulator",
+    "build_tag": "v33_menu_overhaul",
+    "build_date_local": "2025-12-19 12:38:30",
+    "entrypoints": [
+      "index.html",
+      "bundle.js"
+    ],
+    "bundle_sha256": "2bac9d2a0d05195dbabc41767ea8ea16a73213bf9481fd22e8b4a6192e499c44",
+    "notes": [
+      "UI: Main menu redesigned (MC-like vibe, original) with screens: Main / Worlds / Create / Options / Loading.",
+      "UI: World select now supports selection + double-click play.",
+      "UI: Create world adds game mode toggle + allow cheats, with loading screen.",
+      "Stability: Keeps existing world storage and game startup path unchanged."
+    ],
+    "localStorage_keys": {
+      "world_list": "minicraft_world_list_v1",
+      "last_world": "minicraft_last_world_v1",
+      "save_prefix": "minicraft_save_v2:world=<id>:..."
+    }
+  },
+  "files": [
+    {
+      "path": "CONTINUATION_GUIDE.md",
+      "sha256": "63d0fecdabb03128f628309bc8c5ecfabf5a46c5d02952fb131474f224292bc9",
+      "bytes": 853
+    },
+    {
+      "path": "FILE_TREE.txt",
+      "sha256": "2fae27c33bccde38f841b1bac97f7b4d73e43c917207e7061b067dddd2d68164",
+      "bytes": 972
+    },
+    {
+      "path": "HISTORY.md",
+      "sha256": "4b871df1cbc43f15b39765cf63ca56b827e4b7d895eceec8d60a3b51849f4ec2",
+      "bytes": 1400
+    },
+    {
+      "path": "MANIFEST.json",
+      "sha256": "e800ab243600673fc73e0e8892773d08021290cb7b607bdc9b3f143e31ad15a3",
+      "bytes": 8701
+    },
+    {
+      "path": "PROJECT_STATE.json",
+      "sha256": "2942660701cedc63e058fc90475e2e200ab76c24f6d243776d5527cdfa65ec5f",
+      "bytes": 1007
+    },
+    {
+      "path": "README.md",
+      "sha256": "feb00e42231d3daa31a8dba6acc4fd8e2420b68f6b72985de02015e5a20bc435",
+      "bytes": 10411
+    },
+    {
+      "path": "bundle.js",
+      "sha256": "2bac9d2a0d05195dbabc41767ea8ea16a73213bf9481fd22e8b4a6192e499c44",
+      "bytes": 169535
+    },
+    {
+      "path": "css/console.css",
+      "sha256": "a27042390dad71dee7ecbd629ead999128e7b8fd6eb43051db72ec29e84cf775",
+      "bytes": 1456
+    },
+    {
+      "path": "css/controls.css",
+      "sha256": "4f334ebe60e6f890203d8ea56b9703d8e8c60a829e27f082c3b25a3536da1ade",
+      "bytes": 1384
+    },
+    {
+      "path": "css/inventory.css",
+      "sha256": "5e2889b2e252f932114ee72c4bf4431bbbcf21e696632611c56acc89cdd62b92",
+      "bytes": 5015
+    },
+    {
+      "path": "css/ui.css",
+      "sha256": "9e5eea664897e0fa8f1bf4ec5ab61d390d3fbe8af86f095dd4a23fceccc46672",
+      "bytes": 10306
+    },
+    {
+      "path": "data/recipes/base_2x2.json",
+      "sha256": "7febd971b1d657b423407aea6322e9d00634ed4161e4bcf8fdf91551e886339b",
+      "bytes": 637
+    },
+    {
+      "path": "data/recipes/index.json",
+      "sha256": "249f314ee4b42d780e75fe174c00b34b96534e4fb7a622bd8104533d5fd7e52f",
+      "bytes": 104
+    },
+    {
+      "path": "data/recipes/tools_3x3.json",
+      "sha256": "acd7c185c7ff2e837baa881a570118f18d98ac44ae0d17b28d6b5876f494ba72",
+      "bytes": 3634
+    },
+    {
+      "path": "data/smelting/index.json",
+      "sha256": "cfc648d8b225d3a89c0939685f17ace17d8ce41a3cce9527ea850485dd694e46",
+      "bytes": 96
+    },
+    {
+      "path": "data/smelting/smelting_basic.json",
+      "sha256": "46d3e4e12019edb2462e1f310d0db3b1eae205efccc8ced6384d9d32d5146104",
+      "bytes": 359
+    },
+    {
+      "path": "index.html",
+      "sha256": "a9f8913dd523e40fc8b19d6abc6cec0bb120b41658d6b47c66b056581a04b542",
+      "bytes": 7196
+    },
+    {
+      "path": "js/anim/AnimationManager.js",
+      "sha256": "cbc37f783fb6575a54c8b61b992adc42304b3f84f63353170a3636c47ff8c74b",
+      "bytes": 210
+    },
+    {
+      "path": "js/app/App.js",
+      "sha256": "b451f021053b630bbf0f80efca906fa7460d7bd3ed77325d6a3247200bf555cf",
+      "bytes": 11792
+    },
+    {
+      "path": "js/blocks/BlockRegistry.js",
+      "sha256": "a51f2faa49facb366c941861b8f5a501aaa5b8a2ade53657b1ab9439029a847c",
+      "bytes": 2994
+    },
+    {
+      "path": "js/data/DefaultRecipePack.js",
+      "sha256": "848b11bfee3a16de63941c0c959484529e2d1da135d14d09b83935a38fed4cb1",
+      "bytes": 5762
+    },
+    {
+      "path": "js/data/DefaultSmeltingPack.js",
+      "sha256": "2c9fe21cb95c28244f18cb6288f3f394f4265b99d7679a761707cc490457d2ef",
+      "bytes": 507
+    },
+    {
+      "path": "js/main.js",
+      "sha256": "6957880e6482ff01778a1895de09a2e003b3188298489fa96fb882965a1e4dbe",
+      "bytes": 141
+    },
+    {
+      "path": "js/player/Interaction.js",
+      "sha256": "e62d96e0501f0275282b6759f0b5cf07bffd06ce9127dcd23c1aeaae1e57c112",
+      "bytes": 6800
+    },
+    {
+      "path": "js/player/Player.js",
+      "sha256": "3ae926af5abc49e1207b43d5b8c2ebf2e5ad2d75fcdb76e4cd9f341756e26e7a",
+      "bytes": 3275
+    },
+    {
+      "path": "js/systems/AdminCommands.js",
+      "sha256": "922be9390745dd8e5ef16c352a0eb6a980fa474edd8fd2b989ec210c67f358d2",
+      "bytes": 2374
+    },
+    {
+      "path": "js/systems/AudioSystem.js",
+      "sha256": "580f73e5a661fd2cdd197b528b673d54cf02fbe4cdf0045a65d02f539f61ca99",
+      "bytes": 1924
+    },
+    {
+      "path": "js/systems/CraftingSystem.js",
+      "sha256": "3a6765fc7a2ab81fdb72945ba6ac4be3dc1f12f3d5c5b6a06a58cc369a6e5c94",
+      "bytes": 9464
+    },
+    {
+      "path": "js/systems/EquipmentSystem.js",
+      "sha256": "2981bd45cd7448514bb5eb8f10010bf2e6307657df7416011319a606e2c07469",
+      "bytes": 2353
+    },
+    {
+      "path": "js/systems/FurnaceSystem.js",
+      "sha256": "feac9333f4f76564f8361db8037b09618362c2fe94ebd826a222c2ce0dcfd29f",
+      "bytes": 4465
+    },
+    {
+      "path": "js/systems/InventorySystem.js",
+      "sha256": "04b7f9962a08c404b473240e7309d37dc07a59468dfcaf7c345f3591e2dbb417",
+      "bytes": 5195
+    },
+    {
+      "path": "js/systems/ItemDefinitions.js",
+      "sha256": "9600da06c4ee5baef2b46ff2995d808ac22b29b1b17b920dc75a43f0b7554975",
+      "bytes": 5109
+    },
+    {
+      "path": "js/systems/LootSystem.js",
+      "sha256": "3137121d44fcea9da08d9046541430800f2977e088b157f42c14d67c45649338",
+      "bytes": 831
+    },
+    {
+      "path": "js/systems/RecipePackLoader.js",
+      "sha256": "ee9a300276c2204638fd810aa37122951751b6406ab76c9d537fb19586eb8425",
+      "bytes": 1097
+    },
+    {
+      "path": "js/systems/SmeltingPackLoader.js",
+      "sha256": "adb5391fdbffb9cb933cf07346cf0e8370227ee873b9cf9e555604869f55c4a4",
+      "bytes": 1009
+    },
+    {
+      "path": "js/systems/StatsSystem.js",
+      "sha256": "a41488c5a38ef8e3d8cb7f707d940465e352bb595dba7cda285eb8ecd124c978",
+      "bytes": 2041
+    },
+    {
+      "path": "js/systems/TimeOfDay.js",
+      "sha256": "7888608fdf0a6290d43956e3ee239c8cbd4636016c18cf50c3d382e3b877b57f",
+      "bytes": 2174
+    },
+    {
+      "path": "js/textures/CrackTextures.js",
+      "sha256": "b628cfcacfba24d2d1b24948558cd97ab9cb7dae8925ef8c0a05121b40b2ced2",
+      "bytes": 2831
+    },
+    {
+      "path": "js/textures/TextureFactory.js",
+      "sha256": "c3cdb79bd1a7c7263357999868de9e919a0bc37be9f88ee2948616e956d0c9ee",
+      "bytes": 9704
+    },
+    {
+      "path": "js/ui/ConsoleUI.js",
+      "sha256": "4e3426a2bdc3c551a68e9855aa0ce49d794271ec219d289d174931796b0d1a45",
+      "bytes": 1396
+    },
+    {
+      "path": "js/ui/CrackOverlay.js",
+      "sha256": "aeb7fb4ccccad130e1c8b69e4406bdb28b1431a92968fbf8ffdd6d8e42dd8dd5",
+      "bytes": 863
+    },
+    {
+      "path": "js/ui/HUD.js",
+      "sha256": "495671fd293b494b95588548dfcd51a41cbcf1c5bc0df2f60e85baf881390922",
+      "bytes": 2887
+    },
+    {
+      "path": "js/ui/InventoryUI.js",
+      "sha256": "4c018eec24a78486e31077db4be3c9d8d761e970824f4ced5527c60f08ec3047",
+      "bytes": 18581
+    },
+    {
+      "path": "js/ui/MobileControls.js",
+      "sha256": "7164b156b6f42e36fef9914bbda123927360cece7962ac4ead7a2bc24a946686",
+      "bytes": 3888
+    },
+    {
+      "path": "js/utils/math.js",
+      "sha256": "129870621c706b4c2c4e731b205219a36bc48b5aa153b775520176b6af151f58",
+      "bytes": 98
+    },
+    {
+      "path": "js/utils/noise.js",
+      "sha256": "0ee75a181129c5b32fc8a71aa7033ab11e661aea10a59ec1fcab1fe0bb5c41ad",
+      "bytes": 2517
+    },
+    {
+      "path": "js/world/Chunk.js",
+      "sha256": "8f7081328af1c522d21a6b92f5fbaa8285749b32fac21fc196f0d79881d2be0b",
+      "bytes": 2607
+    },
+    {
+      "path": "js/world/World.js",
+      "sha256": "7b4d5015ef82131288fcef097bed7ae2daaa37f14b9ed0f687aa92c7401b0a00",
+      "bytes": 5661
+    },
+    {
+      "path": "js/world/WorldGenerator.js",
+      "sha256": "147f649cd9e6ea9068d7d9ef8326939fa1f13a607ab50c36bb13261613857249",
+      "bytes": 3657
+    },
+    {
+      "path": "js/world/WorldStorage.js",
+      "sha256": "d12001ceb93199dc94482640aeb6d35ffecae796125883fe12f9f323cd73e596",
+      "bytes": 1436
+    },
+    {
+      "path": "js/world/meshing/GreedyMesher.js",
+      "sha256": "362b0711ab42428edbc44bffb12ecb9462bd95238fd5b3a53eb9c04dc51f6aa2",
+      "bytes": 5751
+    }
+  ]
+}

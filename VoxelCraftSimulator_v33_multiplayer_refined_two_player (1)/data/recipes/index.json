@@ -1,0 +1,8 @@
+{
+  "packName": "default",
+  "version": 2,
+  "files": [
+    "base_2x2.json",
+    "tools_3x3.json"
+  ]
+}

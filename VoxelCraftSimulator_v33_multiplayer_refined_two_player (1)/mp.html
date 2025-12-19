@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+  <title>MiniCraft HTML (Voxel Sandbox)</title>
+
+  <style>
+    html,body{margin:0;height:100%;overflow:hidden;background:#000;touch-action:none}
+    canvas{display:block}
+  </style>
+
+  <link rel="stylesheet" href="./css/ui.css"/>
+  <link rel="stylesheet" href="./css/controls.css"/>
+  <link rel="stylesheet" href="./css/inventory.css"/>
+  <link rel="stylesheet" href="./css/console.css"/>
+  <!-- Three.js (global build). If one CDN fails, the next one may still work. -->
+  </head>
+<body>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="crosshair" aria-hidden="true"></div>
+    <div id="clock" aria-label="Saat"></div>
+    <div id="hint">Sol joystick: hareket • Sağ sürükle: kamera • Kır: basılı • Koy: dokun • Envanter: INV</div>
+
+    <div id="status">
+      <div class="row" id="hearts"></div>
+      <div class="row" id="hunger"></div>
+    </div>
+
+    <div id="hotbar" aria-label="Hotbar"></div>
+  </div>
+
+  <!-- Mobile Controls -->
+  <div id="controls">
+    <div id="joystick" aria-label="Joystick">
+      <div id="joyBase"></div>
+      <div id="joyKnob"></div>
+    </div>
+
+    <div id="buttons" aria-label="Buttons">
+      <button class="btn" id="btnJump">Zıpla</button>
+      <button class="btn" id="btnBreak">Kır (Basılı)</button>
+      <button class="btn" id="btnPlace">Koy</button>
+      <button class="btn" id="btnEat">Ye</button>
+      <button class="btn" id="btnInv">INV</button>
+      <button class="btn" id="btnCmd">CMD</button>
+    <button class="btn" id="btnMenu">MENU</button>
+    </div>
+  </div>
+
+  <!-- Inventory / Craft -->
+  <div id="invOverlay" aria-hidden="true">
+    <div id="inv" role="dialog" aria-modal="true">
+      <div id="invTop">
+        <div>
+          <div id="invTitle">Envanter + Craft</div>
+          <div id="invHint">Slot tıkla: al/bırak • Çıktı tıkla: craft • Kapat: INV</div>
+        </div>
+        <div class="tiny">Stack: 64 • Craft: 2x2</div>
+      </div>
+
+      <div id="invBody">
+        <div class="panel">
+          <h3>Craft (2x2)</h3>
+          <div id="craftRow">
+            <div id="craftGrid"></div>
+            <div id="arrow"></div>
+            <div id="craftOutputWrap">
+              <div id="craftOut" class="outSlot" data-kind="out"></div>
+              <div id="craftMode"></div>
+                <div id="recipeHint"></div>
+              <div class="recipeBook">
+                <input id="recipeSearch" type="text" placeholder="Tarif ara (ör: furnace, pickaxe, iron)"/>
+                <div id="recipeList"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tiny" style="margin-top:10px;line-height:1.55;">
+            Tarifler (demo):<br>
+            • 1x Odun → 4x Tahta<br>
+            • Tahta dikey → 4x Çubuk<br>
+            • 2x2 Tahta → 1x Craft Masası<br>
+            • Pickaxe: <b>pp / s.</b> → 1x Pickaxe
+          <div class="panel" id="furnacePanel" style="display:none;">
+  <h3>Fırın (Smelting)</h3>
+  <div class="tiny" style="margin:-6px 0 10px; opacity:.9;">Yakında fırın varken görünür. Input + Fuel koy, çıktı sağda.</div>
+  <div id="furnRow">
+    <div id="furnIn"></div>
+    <div class="colBars">
+      <div class="barLabel tiny">Fuel</div>
+      <div class="bar"><div id="burnBar" class="barFill"></div></div>
+      <div class="barLabel tiny" style="margin-top:10px;">Cook</div>
+      <div class="bar"><div id="cookBar" class="barFill"></div></div>
+      <div id="furnHint" class="tiny" style="margin-top:10px;"></div>
+              <div class="smeltBook">
+                <input id="smeltSearch" type="text" placeholder="Smelt ara (ör: iron, sand, wood)"/>
+                <div id="smeltList"></div>
+              </div>
+    </div>
+    <div id="furnFuel"></div>
+    <div id="arrow"></div>
+    <div id="furnOut"></div>
+  </div>
+</div>
+
+</div>
+        </div>
+
+        <div class="panel">
+          <h3>Envanter</h3>
+          <div id="invGrid"></div>
+          <div class="tiny" style="margin-top:12px;">Hotbar</div>
+          <div id="hotbarGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Console -->
+  <div id="consoleOverlay" aria-hidden="true">
+    <div id="console" role="dialog" aria-modal="true">
+      <div id="consoleTop">
+        <div><b>Komut</b> <span class="tiny">(örn: /give dirt 64)</span></div>
+        <button id="btnCmdClose" class="btnMini">Kapat</button>
+      </div>
+      <div id="consoleLog"></div>
+      <div id="consoleBottom">
+        <input id="consoleInput" placeholder="/help" autocomplete="off" />
+        <button id="btnCmdSend" class="btnMini">Gönder</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function(){
+  const threeSources = [
+    'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js',
+    'https://unpkg.com/three@0.149.0/build/three.min.js'
+  ];
+
+  function loadScript(src){
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = () => resolve(src);
+      s.onerror = () => reject(new Error('Failed to load: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  function showThreeError(){
+    const div = document.createElement('div');
+    div.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);color:#fff;font:16px/1.45 system-ui,Segoe UI,Roboto,Arial;padding:24px;z-index:99999';
+    div.innerHTML =
+      '<div style="max-width:760px">' +
+      '<b>3D kütüphanesi (three.js) yüklenemedi.</b><br/><br/>' +
+      'Tarayıcı <code>THREE.Scene</code> gibi sınıfları bulamadı. Genelde internet/CDN engeli yüzünden olur.<br/><br/>' +
+      '<b>Çözüm 1:</b> İnternete bağlanıp tekrar aç.<br/>' +
+      '<b>Çözüm 2 (en sağlam):</b> Bu klasörü bir yerel sunucu ile aç (PC: <code>python -m http.server</code>; Telefon: Termux).<br/>' +
+      '</div>';
+    document.body.appendChild(div);
+  }
+
+  async function boot(){
+    // Load Three.js (one source only; fallback if first fails)
+    let loaded = false;
+    for (const src of threeSources){
+      try{
+        await loadScript(src);
+        if (window.THREE && window.THREE.Scene){ loaded = true; break; }
+      }catch(e){}
+    }
+    if (!loaded){
+      showThreeError();
+      return;
+    }
+
+    // Now load the game bundle
+    try{
+      await loadScript('./bundle.js');
+    try{ await loadScript('./net/mp.js'); }catch(e){ console.error(e); }
+    }catch(e){
+      console.error(e);
+      const div = document.createElement('div');
+      div.style.cssText = 'position:fixed;left:12px;bottom:12px;max-width:85vw;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.65);color:#fff;font:13px/1.35 system-ui,Segoe UI,Roboto,Arial;z-index:99999';
+      div.textContent = 'bundle.js yüklenemedi. Dosyalar eksik olabilir.';
+      document.body.appendChild(div);
+    }
+  }
+
+  // Start after DOM is parsed so HUD elements exist
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

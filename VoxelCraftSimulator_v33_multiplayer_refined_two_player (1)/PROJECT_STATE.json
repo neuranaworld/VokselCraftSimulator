@@ -1,0 +1,18 @@
+{
+  "snapshot_of": "VoxelCraftSimulator_v32_meshfix_inv_drag.zip",
+  "what_this_is": "Self-describing snapshot with manifest, history, and runtime build info.",
+  "what_is_confirmed_in_code": [
+    "World list / create world UI exists (in bundle.js injected HTML).",
+    "localStorage keys: minicraft_world_list_v1, minicraft_last_world_v1, save prefix minicraft_save_v2:world=...",
+    "Recipe packs exist under /data/recipes and are bundled into bundle.js via __VCS_BUNDLED_JSON.",
+    "Tool recipes include stone/iron/diamond tool outputs (see data/recipes/tools_3x3.json).",
+    "AdminCommands module exists (js/systems/AdminCommands.js).",
+    "Greedy mesher -face plane fix (stops invisible faces / x-ray).",
+    "Inventory: right-click split/place-one + right-drag distribution."
+  ],
+  "what_is_not_confirmed_in_this_zip": [
+    "True LAN/Internet multiplayer implementation (menu says planned).",
+    "Full Minecraft-like mob AI/animation set.",
+    "Full fluid simulation + bucket MLG, etc."
+  ]
+}

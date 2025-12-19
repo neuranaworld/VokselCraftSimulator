@@ -1,0 +1,7 @@
+{
+  "packName": "default_smelting",
+  "version": 1,
+  "files": [
+    "smelting_basic.json"
+  ]
+}
